@@ -27,6 +27,16 @@ export type Recipe = {
   taste: string | null;
   tags: string[];
   image_url: string | null;
+  image_path: string | null;
+  recipe_photo_path: string | null;
+  created_at: string;
+};
+
+export type Book = {
+  id: string;
+  owner_id: string;
+  name: string;
+  description: string | null;
   created_at: string;
 };
 
@@ -35,7 +45,10 @@ export type Filters = {
   cuisine?: string;
   taste?: string;
   maxDuration?: number;
+  book?: string;
 };
+
+export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
@@ -48,7 +61,9 @@ export function parseFilters(sp: SearchParams): Filters {
   const taste = first(sp.geschmack);
   const max = Number(first(sp.dauer));
   const q = first(sp.q)?.trim();
+  const book = first(sp.buch);
   return {
+    book: book && UUID_RE.test(book) ? book : undefined,
     q: q ? q.slice(0, 100) : undefined,
     cuisine: CUISINES.includes(cuisine as never) ? cuisine : undefined,
     taste: TASTES.includes(taste as never) ? taste : undefined,
@@ -62,8 +77,14 @@ export function filtersToQuery(f: Filters) {
   if (f.cuisine) p.set("kueche", f.cuisine);
   if (f.taste) p.set("geschmack", f.taste);
   if (f.maxDuration) p.set("dauer", String(f.maxDuration));
+  if (f.book) p.set("buch", f.book);
   const s = p.toString();
   return s ? `?${s}` : "";
+}
+
+// Spalten für Abfragen. Mit Buch-Filter wird über die Buch-Zuordnung verknüpft.
+export function recipeColumns(f: Filters, cols = "*") {
+  return f.book ? `${cols}, book_recipes!inner(book_id)` : cols;
 }
 
 // Wendet die Filter auf eine Supabase-Abfrage an.
@@ -78,5 +99,6 @@ export function applyFilters<Q extends { ilike: any; eq: any; lte: any; in: any 
   if (f.taste === "süß" || f.taste === "salzig") q = q.in("taste", [f.taste, "beides"]);
   else if (f.taste) q = q.eq("taste", f.taste);
   if (f.maxDuration) q = q.lte("duration_minutes", f.maxDuration);
+  if (f.book) q = q.eq("book_recipes.book_id", f.book);
   return q;
 }
