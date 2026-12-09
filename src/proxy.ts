@@ -3,12 +3,31 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC_PATHS = ["/login", "/auth"];
 
+function configProblem(): string | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
+  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  if (!url && !key) return "Beide Umgebungsvariablen fehlen (NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).";
+  if (!url) return "NEXT_PUBLIC_SUPABASE_URL fehlt.";
+  if (!key) return "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY fehlt.";
+  if (!/^https:\/\/[^/\s]+\.supabase\.co\/?$/.test(url))
+    return "NEXT_PUBLIC_SUPABASE_URL hat das falsche Format. Erwartet: https://xyz.supabase.co (ohne Zusatz dahinter).";
+  return null;
+}
+
 export async function proxy(request: NextRequest) {
+  const problem = configProblem();
+  if (problem) {
+    return new NextResponse(
+      `Einrichtungsfehler: ${problem}\n\nBitte in Vercel unter Settings -> Environment Variables prüfen und danach neu deployen (Deployments -> ... -> Redeploy).`,
+      { status: 500, headers: { "content-type": "text/plain; charset=utf-8" } },
+    );
+  }
+
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim(),
     {
       cookies: {
         getAll() {
@@ -31,8 +50,13 @@ export async function proxy(request: NextRequest) {
   );
 
   // Erneuert die Sitzung, falls nötig, und prüft die Anmeldung.
-  const { data } = await supabase.auth.getClaims();
-  const loggedIn = Boolean(data?.claims?.sub);
+  let loggedIn = false;
+  try {
+    const { data } = await supabase.auth.getClaims();
+    loggedIn = Boolean(data?.claims?.sub);
+  } catch (e) {
+    console.error("Supabase-Anmeldeprüfung fehlgeschlagen", e);
+  }
   const path = request.nextUrl.pathname;
   const isPublic = PUBLIC_PATHS.some((p) => path === p || path.startsWith(p + "/"));
 

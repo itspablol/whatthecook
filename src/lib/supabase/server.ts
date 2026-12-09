@@ -6,8 +6,8 @@ export async function createClient() {
   const cookieStore = await cookies();
 
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
+    process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
+    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim(),
     {
       cookies: {
         getAll() {
@@ -30,6 +30,10 @@ export async function createClient() {
 
 export async function getUserId(): Promise<string | null> {
   const supabase = await createClient();
-  const { data } = await supabase.auth.getClaims();
-  return data?.claims?.sub ?? null;
+  try {
+    const { data } = await supabase.auth.getClaims();
+    return data?.claims?.sub ?? null;
+  } catch {
+    return null;
+  }
 }
