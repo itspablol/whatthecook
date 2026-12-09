@@ -1,11 +1,12 @@
 import { createServerClient } from "@supabase/ssr";
+import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { NextResponse, type NextRequest } from "next/server";
 
 const PUBLIC_PATHS = ["/login", "/auth"];
 
 function configProblem(): string | null {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?.trim();
+  const url = SUPABASE_URL;
+  const key = SUPABASE_KEY;
   if (!url && !key) return "Beide Umgebungsvariablen fehlen (NEXT_PUBLIC_SUPABASE_URL und NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY).";
   if (!url) return "NEXT_PUBLIC_SUPABASE_URL fehlt.";
   if (!key) return "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY fehlt.";
@@ -26,8 +27,8 @@ export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!.trim(),
-    process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!.trim(),
+    SUPABASE_URL,
+    SUPABASE_KEY,
     {
       cookies: {
         getAll() {
