@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WhatTheCook 🍳
 
-## Getting Started
+Rezepte sammeln und mit einem Klick einen zufälligen Kochvorschlag bekommen.
 
-First, run the development server:
+**Stack:** Next.js (PWA) · Supabase (Login + Postgres mit Row Level Security) · Vercel (Hosting)
+
+## Funktionen (Stand MVP)
+
+- Konto erstellen / anmelden (E-Mail + Passwort)
+- Rezepte anlegen: Name, Beschreibung, Zutaten, Zubereitung, Kochdauer, Küche, süß/salzig, Bild-Link
+- Gemeinsame Rezept-Bibliothek mit Suche und Filtern
+- „Überrasch mich!“: zufälliger Vorschlag, optional gefiltert nach Dauer, Küche, Geschmack
+- Nur wer ein Rezept angelegt hat, kann es löschen
+- Installierbar auf dem Handy („Zum Startbildschirm hinzufügen“)
+
+## Einrichtung
+
+1. In Supabase im **SQL Editor** den Inhalt von `supabase/schema.sql` ausführen.
+2. Umgebungsvariablen setzen (siehe `.env.example`):
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+3. In Supabase unter **Authentication → URL Configuration** die Website-Adresse als Site URL und `https://DEINE-ADRESSE/auth/callback` als Redirect URL eintragen.
+
+Den geheimen `secret`/`service_role`-Schlüssel braucht diese App **nicht**. Er gehört nie ins Repo oder zu Vercel.
+
+## Lokal starten (optional)
 
 ```bash
+cp .env.example .env.local   # Werte eintragen
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
