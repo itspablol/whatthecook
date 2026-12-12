@@ -57,9 +57,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <span className="ml-2 flex items-center gap-2">
               <ThemeToggle />
               {userId && (
-                <form action="/auth/signout" method="post">
-                  <button className="text-xs text-muted hover:text-brand">Abmelden</button>
-                </form>
+                <Link href="/konto" title="Mein Konto" className="rounded-full px-2 py-1 text-xs text-muted hover:bg-soft hover:text-brand">
+                  👤 Konto
+                </Link>
               )}
             </span>
           </nav>

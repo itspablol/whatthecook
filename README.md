@@ -13,6 +13,7 @@ Rezepte sammeln und mit einem Klick einen zufälligen Kochvorschlag bekommen.
 - Freunde über Benutzernamen oder Einladungslink
 - Rezepte sind privat: sichtbar nur für dich und Freunde, mit denen du ein Buch teilst
 - „Überrasch mich!“: zufälliger Vorschlag, optional gefiltert nach Buch, Dauer, Küche, Geschmack
+- Konto samt allen Daten selbst löschen (Seite „Konto“)
 - Lila/rosa Design mit Hell-/Dunkel-Umschalter, installierbar auf dem Handy
 
 ## Einrichtung
@@ -20,6 +21,7 @@ Rezepte sammeln und mit einem Klick einen zufälligen Kochvorschlag bekommen.
 1. In Supabase im **SQL Editor** nacheinander ausführen:
    1. `supabase/schema.sql`
    2. `supabase/002_fotos_buecher_freunde.sql`
+   3. `supabase/003_konto_loeschen.sql`
 2. Umgebungsvariablen setzen (siehe `.env.example`):
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
