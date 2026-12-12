@@ -1,6 +1,30 @@
-import { CUISINES, DURATIONS, TASTES, type Book, type Filters } from "@/lib/recipes";
+import { CUISINES, DURATIONS, SOURCES, TASTES, type Book, type Filters, type Source } from "@/lib/recipes";
 
 const sel = "field !w-auto cursor-pointer";
+
+const SOURCE_LABELS: Record<Source, string> = {
+  alle: "✨ Alles",
+  meine: "📖 Meine Rezepte",
+  ideen: "💡 Gerichtsideen",
+};
+
+// Auswahl, woher der Zufallsvorschlag kommt.
+export function SourcePicker({ value }: { value?: Source }) {
+  const current = value ?? "alle";
+  return (
+    <div className="inline-flex rounded-full bg-soft p-1 text-sm" role="radiogroup" aria-label="Vorschläge aus">
+      {SOURCES.map((s) => (
+        <label
+          key={s}
+          className="cursor-pointer rounded-full px-3 py-1.5 font-medium text-muted has-[:checked]:bg-surface has-[:checked]:text-brand has-[:checked]:shadow"
+        >
+          <input type="radio" name="quelle" value={s} defaultChecked={s === current} className="sr-only" />
+          {SOURCE_LABELS[s]}
+        </label>
+      ))}
+    </div>
+  );
+}
 
 export function FilterFields({
   filters,
@@ -18,7 +42,7 @@ export function FilterFields({
       )}
       {books && books.length > 0 && (
         <select name="buch" defaultValue={filters.book ?? ""} className={sel} aria-label="Rezeptbuch">
-          <option value="">📚 Alle Rezepte</option>
+          <option value="">📚 Alle Bücher</option>
           {books.map((b) => (
             <option key={b.id} value={b.id}>
               {b.name}

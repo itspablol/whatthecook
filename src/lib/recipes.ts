@@ -46,7 +46,12 @@ export type Filters = {
   taste?: string;
   maxDuration?: number;
   book?: string;
+  source?: Source;
 };
+
+// Woher kommen Zufallsvorschläge? Eigene Rezepte, allgemeine Gerichtsideen oder beides.
+export const SOURCES = ["alle", "meine", "ideen"] as const;
+export type Source = (typeof SOURCES)[number];
 
 export const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -62,7 +67,9 @@ export function parseFilters(sp: SearchParams): Filters {
   const max = Number(first(sp.dauer));
   const q = first(sp.q)?.trim();
   const book = first(sp.buch);
+  const source = first(sp.quelle);
   return {
+    source: SOURCES.includes(source as never) ? (source as Source) : undefined,
     book: book && UUID_RE.test(book) ? book : undefined,
     q: q ? q.slice(0, 100) : undefined,
     cuisine: CUISINES.includes(cuisine as never) ? cuisine : undefined,
@@ -78,6 +85,7 @@ export function filtersToQuery(f: Filters) {
   if (f.taste) p.set("geschmack", f.taste);
   if (f.maxDuration) p.set("dauer", String(f.maxDuration));
   if (f.book) p.set("buch", f.book);
+  if (f.source) p.set("quelle", f.source);
   const s = p.toString();
   return s ? `?${s}` : "";
 }
