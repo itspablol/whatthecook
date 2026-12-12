@@ -13,7 +13,9 @@ Rezepte sammeln und mit einem Klick einen zufälligen Kochvorschlag bekommen.
 - Freunde über Benutzernamen oder Einladungslink
 - Rezepte sind privat: sichtbar nur für dich und Freunde, mit denen du ein Buch teilst
 - „Überrasch mich!“: zufälliger Vorschlag, optional gefiltert nach Buch, Dauer, Küche, Geschmack
-- Konto samt allen Daten selbst löschen (Seite „Konto“)
+- Konto samt allen Daten selbst löschen, Daten-Export als Datei, Passwort vergessen/ändern
+- Impressum, Datenschutzerklärung, Nutzungsbedingungen (Angaben in `src/lib/site.ts`)
+- Spam-Schutz: verstecktes Bot-Feld, optional Cloudflare Turnstile (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`)
 - Lila/rosa Design mit Hell-/Dunkel-Umschalter, installierbar auf dem Handy
 
 ## Einrichtung

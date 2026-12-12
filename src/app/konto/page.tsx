@@ -21,10 +21,20 @@ export default async function AccountPage() {
         </p>
         <div className="flex flex-wrap gap-2">
           <Link href="/freunde" className="btn btn-ghost">Benutzername und Profil ändern</Link>
+          <Link href="/passwort-neu" className="btn btn-ghost">Passwort ändern</Link>
           <form action="/auth/signout" method="post">
             <button className="btn btn-ghost">Abmelden</button>
           </form>
         </div>
+      </section>
+
+      <section className="card flex flex-col gap-3 p-5">
+        <h2 className="text-lg font-bold">Meine Daten herunterladen</h2>
+        <p className="text-sm text-muted">
+          Eine Datei mit deinen Rezepten, Büchern und Freundschaften, inklusive Links zu deinen Fotos. Gut als eigene
+          Sicherung.
+        </p>
+        <a href="/konto/export" className="btn btn-ghost self-start">⬇️ Export herunterladen</a>
       </section>
 
       <section className="card flex flex-col gap-3 border-red-300 p-5 dark:border-red-900">

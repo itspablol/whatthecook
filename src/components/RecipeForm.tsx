@@ -72,6 +72,10 @@ export function RecipeForm({
           initialPath={recipe?.recipe_photo_path}
           initialUrl={imageUrls?.photo}
         />
+        <p className="text-xs text-muted sm:col-span-2">
+          Lade nur Fotos hoch, an denen du die Rechte hast. Fotos von Kochbuchseiten sind nur für deinen privaten Gebrauch
+          erlaubt, bitte nicht in geteilte Bücher legen.
+        </p>
       </div>
       <label className="flex flex-col gap-1.5">
         <span className={label}>Zutaten (eine pro Zeile)</span>

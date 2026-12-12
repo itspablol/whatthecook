@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
 import { NextResponse, type NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/login", "/auth"];
+const PUBLIC_PATHS = ["/login", "/auth", "/impressum", "/datenschutz", "/nutzungsbedingungen", "/passwort-vergessen"];
 
 function configProblem(): string | null {
   const url = SUPABASE_URL;

@@ -3,6 +3,7 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import Link from "next/link";
 import { createClient, getUserId } from "@/lib/supabase/server";
 import { ThemeToggle, themeScript } from "@/components/ThemeToggle";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"] });
@@ -65,6 +66,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           </nav>
         </header>
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
+        <Footer />
       </body>
     </html>
   );
